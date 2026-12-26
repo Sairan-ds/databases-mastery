@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Современные базы данных — Движки, архитектура и честные дуэли конкурентов</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Открыть навигацию" title="Навигация">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a href="/" class="hub-back-link" id="hubBackLink" title="Вернуться в каталог курсов" aria-label="Все курсы"><span aria-hidden="true">←</span><span class="hub-back-text"> Все курсы</span></a>
+      <a href="#overview" class="brand" id="brandLink">
+        <span class="brand-mark" aria-hidden="true">DB</span>
+        <span class="brand-text">
+          <span class="brand-title">Современные базы данных</span>
+          <span class="brand-sub">Core → Staff+ · Движки и дуэли конкурентов (2026)</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="topbar-center">
+      <div class="search-box">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" id="searchInput" placeholder="Поиск: Postgres, MVCC, LSM, ClickHouse, Valkey, Qdrant..." autocomplete="off" />
+        <kbd class="kbd">/</kbd>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="progress-pill" id="headerProgress" title="Ваш прогресс по курсу">
+        <span class="progress-pill-text">0 / 44</span>
+        <span class="progress-pill-bar"><span class="progress-pill-fill" style="width: 0%"></span></span>
+      </div>
+      <button class="icon-btn" id="notesToggleBtn" aria-label="Личные заметки" title="Заметки к уроку (N)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+        </svg>
+      </button>
+      <button class="icon-btn" id="themeToggleBtn" aria-label="Переключить тему" title="Сменить тему (T)">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout" id="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Содержание курса">
+      <div class="sidebar-top">
+        <div class="sidebar-primary-nav">
+          <button class="nav-overview-btn" id="overviewNavBtn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>Программа</span>
+          </button>
+          <button class="nav-overview-btn" id="matrixNavBtn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+            </svg>
+            <span>Матрица БД</span>
+          </button>
+        </div>
+        <div class="sidebar-filters" id="sidebarFilters">
+          <button class="filter-chip active" data-filter="all">Все</button>
+          <button class="filter-chip" data-filter="ready">Готовые</button>
+          <button class="filter-chip" data-filter="done">Пройдено</button>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav"></nav>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main class="main" id="mainContent" tabindex="-1"></main>
+
+    <aside class="right-rail" id="rightRail" aria-label="Навигация по уроку">
+      <div class="rail-sticky">
+        <div class="toc-block" id="tocBlock">
+          <div class="rail-heading">В этом уроке</div>
+          <nav class="toc-list" id="tocList"></nav>
+        </div>
+
+        <div class="shortcuts-block">
+          <div class="rail-heading">Клавиши</div>
+          <div class="shortcut-row"><kbd>/</kbd><span>Поиск по курсу</span></div>
+          <div class="shortcut-row"><kbd>N</kbd><span>Открыть заметки</span></div>
+          <div class="shortcut-row"><kbd>T</kbd><span>Светлая / тёмная тема</span></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <aside class="notes-drawer" id="notesDrawer" aria-label="Личные заметки к уроку" aria-hidden="true">
+    <div class="notes-header">
+      <div>
+        <div class="notes-eyebrow">Конспект в localStorage</div>
+        <h3 class="notes-title" id="notesTitle">Заметки к уроку</h3>
+      </div>
+      <button class="icon-btn" id="notesCloseBtn" aria-label="Закрыть заметки">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="notes-body">
+      <textarea id="notesTextarea" placeholder="Фиксируйте аргументы для RFC, бенчмарки, ограничения движков и наблюдения из продакшена..."></textarea>
+    </div>
+    <div class="notes-footer">
+      <span class="notes-status" id="notesStatus">Сохраняется автоматически</span>
+      <button class="btn btn-sm btn-secondary" id="exportNotesBtn">Экспорт .md</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="lessons/registry.js"></script>
+  <script src="data/curriculum.js"></script>
+  <script src="lessons/01-rum-and-storage-physics.js"></script>
+  <script src="lessons/02-btree-and-page-layout.js"></script>
+  <script src="lessons/03-lsm-tree-and-compaction.js"></script>
+  <script src="lessons/04-wal-durability-and-recovery.js"></script>
+  <script src="lessons/05-mvcc-vs-undo-log.js"></script>
+  <script src="lessons/06-isolation-anomalies-and-locks.js"></script>
+  <script src="lessons/07-postgresql-architecture-and-vacuum.js"></script>
+  <script src="lessons/08-postgresql-indexes-and-planner.js"></script>
+  <script src="lessons/09-mysql-innodb-internals.js"></script>
+  <script src="lessons/10-postgres-vs-mysql-duel.js"></script>
+  <script src="lessons/11-sqlite-libsql-embedded.js"></script>
+  <script src="lessons/12-cloud-serverless-sql.js"></script>
+  <script src="lessons/13-oltp-scaling-read-replicas-sharding.js"></script>
+  <script src="lessons/14-distributed-sql-architecture.js"></script>
+  <script src="lessons/15-cockroachdb-vs-yugabytedb.js"></script>
+  <script src="lessons/16-tidb-spanner-ydb.js"></script>
+  <script src="lessons/17-newsql-vs-sharded-postgres.js"></script>
+  <script src="lessons/18-redis-internals-and-persistence.js"></script>
+  <script src="lessons/19-redis-vs-valkey-dragonfly-memcached.js"></script>
+  <script src="lessons/20-dynamodb-architecture.js"></script>
+  <script src="lessons/21-cassandra-vs-scylladb.js"></script>
+  <script src="lessons/22-aerospike-rocksdb-foundationdb.js"></script>
+  <script src="lessons/23-kv-and-wide-column-modeling.js"></script>
+  <script src="lessons/24-mongodb-wiredtiger-internals.js"></script>
+  <script src="lessons/25-mongodb-vs-postgres-jsonb.js"></script>
+  <script src="lessons/26-graph-databases-neo4j-memgraph.js"></script>
+  <script src="lessons/27-graph-db-vs-sql-cte.js"></script>
+  <script src="lessons/28-columnar-storage-and-vectorization.js"></script>
+  <script src="lessons/29-clickhouse-internals-mergetree.js"></script>
+  <script src="lessons/30-duckdb-in-process-olap.js"></script>
+  <script src="lessons/31-open-table-formats-iceberg.js"></script>
+  <script src="lessons/32-clickhouse-vs-starrocks-doris.js"></script>
+  <script src="lessons/33-snowflake-bigquery-trino-duckdb.js"></script>
+  <script src="lessons/34-inverted-index-and-bm25.js"></script>
+  <script src="lessons/35-elastic-opensearch-meili-paradedb.js"></script>
+  <script src="lessons/36-timeseries-compression-and-cardinality.js"></script>
+  <script src="lessons/37-timescaledb-victoriametrics-clickhouse.js"></script>
+  <script src="lessons/38-vector-indexes-hnsw-ivf-diskann.js"></script>
+  <script src="lessons/39-pgvector-vs-qdrant-milvus-pinecone.js"></script>
+  <script src="lessons/40-just-use-postgres-vs-polyglot.js"></script>
+  <script src="lessons/41-cdc-debezium-and-outbox.js"></script>
+  <script src="lessons/42-zero-downtime-migrations.js"></script>
+  <script src="lessons/43-database-benchmarking-traps.js"></script>
+  <script src="lessons/44-database-selection-case-studies.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
